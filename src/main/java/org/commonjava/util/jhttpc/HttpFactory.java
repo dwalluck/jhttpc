@@ -1,4 +1,4 @@
-/**
+/*
  * Copyright (C) 2015-2024 Red Hat, Inc. (https://github.com/Commonjava/jhttpc)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -79,15 +79,18 @@ public class HttpFactory
 
     public HttpFactory( final PasswordManager passwords )
     {
-        this.passwords = passwords;
-        this.authenticator = new BasicAuthenticator( passwords );
-        this.connectionCache = new ConnectionManagerCache();
+        this( passwords, new BasicAuthenticator( passwords ) );
     }
 
     public HttpFactory( final ClientAuthenticator authenticator )
     {
+        this( null, authenticator );
+    }
+
+    public HttpFactory( final PasswordManager passwords, final ClientAuthenticator authenticator )
+    {
+        this.passwords = passwords;
         this.authenticator = authenticator;
-        this.passwords = null;
         this.connectionCache = new ConnectionManagerCache();
     }
 
